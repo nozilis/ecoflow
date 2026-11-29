@@ -6,8 +6,6 @@ services:
     restart: always
     volumes:
       - ./auth-service:/code
-    ports:
-      - "8000:8000"
     depends_on:
       rabbitmq:
         condition: service_healthy
@@ -22,8 +20,6 @@ services:
     restart: always
     volumes:
       - ./transaction-service:/code
-    ports:
-      - "8001:8000"
     depends_on:
       rabbitmq:
         condition: service_healthy
@@ -38,8 +34,6 @@ services:
     restart: always
     volumes:
       - ./analytics-service:/code
-    ports:
-      - "8002:8000"
     depends_on:
       rabbitmq:
         condition: service_healthy
@@ -54,8 +48,6 @@ services:
     restart: always
     volumes:
       - ./user-service:/code
-    ports:
-      - "8003:8000"
     depends_on:
       rabbitmq:
         condition: service_healthy
@@ -69,7 +61,7 @@ services:
     volumes:
     - ./gateway-service:/code
     ports:
-      - "8004:8000"
+      - "8000:8000"
     depends_on:
       - auth_service
       - transaction_service
@@ -137,8 +129,6 @@ services:
     image: postgres:16-alpine
     container_name: ecoflow_auth_postgres_db
     restart: always
-    ports:
-      - "5432:5432"
     volumes:
       - postgres_auth_data:/var/lib/postgresql/data
     env_file: 
@@ -147,8 +137,6 @@ services:
     image: postgres:16-alpine
     container_name: ecoflow_transaction_postgres_db
     restart: always
-    ports:
-      - "5433:5432"
     volumes:
       - postgres_transaction_data:/var/lib/postgresql/data
     env_file: 
@@ -157,8 +145,6 @@ services:
     image: postgres:16-alpine
     container_name: ecoflow_analytics_postgres_db
     restart: always
-    ports:
-      - "5434:5432"
     volumes:
       - postgres_analytics_data:/var/lib/postgresql/data
     env_file: 
@@ -167,8 +153,6 @@ services:
     image: postgres:16-alpine
     container_name: ecoflow_user_postgres_db
     restart: always
-    ports:
-      - "5435:5432"
     volumes:
       - postgres_user_data:/var/lib/postgresql/data
     env_file: 
@@ -177,8 +161,6 @@ services:
     image: postgres:16-alpine
     container_name: ecoflow_notification_postgres_db
     restart: always
-    ports:
-      - "5436:5432"
     volumes:
       - postgres_notification_data:/var/lib/postgresql/data
     env_file: 
@@ -187,17 +169,12 @@ services:
     image: redis:7-alpine
     container_name: ecoflow_redis
     restart: always
-    ports:
-      - "6379:6379"
     volumes:
       - redis_data:/data
   rabbitmq:
     image: rabbitmq:3-management
     container_name: ecoflow_rabbitmq
     restart: always
-    ports:
-      - "5672:5672"
-      - "15672:15672"
     volumes:
       - rabbitmq:/var/lib/rabbitmq/data
     env_file: 
