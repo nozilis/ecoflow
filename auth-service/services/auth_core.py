@@ -1,4 +1,5 @@
 import logging
+import asyncio
 
 from jwt_token import create_access_token
 from models import User
@@ -17,12 +18,12 @@ class AuthService:
         self.rabbitmq = rabbitmq
 
     async def register_user(self, user):
-        hashed_password = bcrypt.hash(user.password)
         user_is_exist = await self.db.execute(
             select(User).where(or_(User.username == user.username, User.email == user.email))
         )
         db_user = user_is_exist.scalar_one_or_none()
         if db_user is None:
+            hashed_password = await asyncio.to_thread(bcrypt.hash, user.password)
             create_user = User(
                 username=user.username, hashed_password=hashed_password, email=user.email
             )
@@ -58,7 +59,7 @@ class AuthService:
         if db_user is None:
             logger.warning('User not found')
             raise InvalidUsernameOrPassword('Invalid username or password')
-        elif bcrypt.verify(user.password, db_user.hashed_password):
+        elif await asyncio.to_thread(bcrypt.verify, user.password, db_user.hashed_password):
             logger.info('User successfully login')
             return create_access_token({'sub': str(db_user.id)})
         else:
