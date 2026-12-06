@@ -8,6 +8,7 @@ from publisher import publish_user_events
 from schemas import UserResponse
 from sqlalchemy import or_, select
 from sqlalchemy.exc import IntegrityError
+from exceptions import UsernameAndEmailConflict, UsernameConflict, EmailConflict, InvalidUsernameOrPassword
 
 logger = logging.getLogger(__name__)
 
@@ -65,19 +66,3 @@ class AuthService:
         else:
             logger.warning('User fails verification')
             raise InvalidUsernameOrPassword('Invalid username or password')
-
-
-class UsernameAndEmailConflict(Exception):
-    pass
-
-
-class UsernameConflict(Exception):
-    pass
-
-
-class EmailConflict(Exception):
-    pass
-
-
-class InvalidUsernameOrPassword(Exception):
-    pass

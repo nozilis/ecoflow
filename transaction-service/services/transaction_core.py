@@ -7,6 +7,7 @@ from publisher import publish_transaction_events
 from redis.exceptions import RedisError
 from schemas import TransactionResponse
 from sqlalchemy import select
+from exceptions import TransactionNotFound, InvalidCategory
 
 logger = logging.getLogger(__name__)
 
@@ -162,11 +163,3 @@ class TransactionService:
             logger.info(f'Cache for {len(keys)} keys successfully deleted')
         except RedisError as exc:
             logger.warning('Cache invalidation failed for usert %s: %s', self.user_id, exc)
-
-
-class TransactionNotFound(Exception):
-    pass
-
-
-class InvalidCategory(Exception):
-    pass

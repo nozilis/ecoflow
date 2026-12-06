@@ -8,6 +8,7 @@ from redis.exceptions import RedisError
 from schemas import UserProfileResponse
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
+from exceptions import UserProfileNotFound, UsernameConflict, EmailConflict, UsernameAndEmailConflict
 
 logger = logging.getLogger(__name__)
 
@@ -163,19 +164,3 @@ class UserProfileService:
             logger.info(f'Cache with key {cache_key} successfully deleted')
         except RedisError as exc:
             logger.warning('Cache invalidation failed for user %s: %s', user_id, exc)
-
-
-class UserProfileNotFound(Exception):
-    pass
-
-
-class UsernameConflict(Exception):
-    pass
-
-
-class EmailConflict(Exception):
-    pass
-
-
-class UsernameAndEmailConflict(Exception):
-    pass
