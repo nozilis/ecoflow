@@ -2,13 +2,13 @@ from datetime import datetime
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-from schemas import UserCreate, UserLogin
-from services.auth_core import (
-    AuthService,
+from exceptions import (
     InvalidUsernameOrPassword,
     UsernameAndEmailConflict,
     UsernameConflict,
 )
+from schemas import UserCreate, UserLogin
+from services.auth_core import AuthService
 from sqlalchemy.exc import IntegrityError
 
 

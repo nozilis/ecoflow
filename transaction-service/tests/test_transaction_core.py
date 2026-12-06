@@ -4,8 +4,9 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 from enums import ExpenseCategory, IncomeCategory, TransactionType
+from exceptions import InvalidCategory, TransactionNotFound
 from schemas import TransactionUpdate
-from services.transaction_core import InvalidCategory, TransactionNotFound, TransactionService
+from services.transaction_core import TransactionService
 
 
 @pytest.fixture

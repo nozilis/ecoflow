@@ -3,14 +3,14 @@ from unittest.mock import AsyncMock, call, patch
 
 import pytest
 from enums import VisibilityChoice
-from models import UserProfile
-from schemas import UserProfileUpdate
-from services.user_profile_core import (
+from exceptions import (
     EmailConflict,
     UsernameConflict,
     UserProfileNotFound,
-    UserProfileService,
 )
+from models import UserProfile
+from schemas import UserProfileUpdate
+from services.user_profile_core import UserProfileService
 
 
 @pytest.fixture

@@ -2,13 +2,18 @@ import json
 import logging
 
 from enums import VisibilityChoice
+from exceptions import (
+    EmailConflict,
+    UsernameAndEmailConflict,
+    UsernameConflict,
+    UserProfileNotFound,
+)
 from models import UserProfile
 from publisher import publish_user_events
 from redis.exceptions import RedisError
 from schemas import UserProfileResponse
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-from exceptions import UserProfileNotFound, UsernameConflict, EmailConflict, UsernameAndEmailConflict
 
 logger = logging.getLogger(__name__)
 

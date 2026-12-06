@@ -1,13 +1,13 @@
 from dependencies import get_user_profile_service
-from fastapi import APIRouter, Depends, HTTPException, status
-from schemas import UserProfileResponse, UserProfileUpdate
-from services.user_profile_core import (
+from exceptions import (
     EmailConflict,
     UsernameAndEmailConflict,
     UsernameConflict,
     UserProfileNotFound,
-    UserProfileService,
 )
+from fastapi import APIRouter, Depends, HTTPException, status
+from schemas import UserProfileResponse, UserProfileUpdate
+from services.user_profile_core import UserProfileService
 
 router = APIRouter(prefix='/user_profile', tags=['user_profile'])
 

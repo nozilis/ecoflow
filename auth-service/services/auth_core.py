@@ -1,6 +1,12 @@
-import logging
 import asyncio
+import logging
 
+from exceptions import (
+    EmailConflict,
+    InvalidUsernameOrPassword,
+    UsernameAndEmailConflict,
+    UsernameConflict,
+)
 from jwt_token import create_access_token
 from models import User
 from passlib.hash import bcrypt
@@ -8,7 +14,6 @@ from publisher import publish_user_events
 from schemas import UserResponse
 from sqlalchemy import or_, select
 from sqlalchemy.exc import IntegrityError
-from exceptions import UsernameAndEmailConflict, UsernameConflict, EmailConflict, InvalidUsernameOrPassword
 
 logger = logging.getLogger(__name__)
 

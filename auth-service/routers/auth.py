@@ -1,16 +1,16 @@
 from typing import NewType
 
 from dependencies import get_auth_service, get_current_user
-from fastapi import APIRouter, Depends, HTTPException, status
-from models import User
-from schemas import UserCreate, UserLogin, UserResponse
-from services.auth_core import (
-    AuthService,
+from exceptions import (
     EmailConflict,
     InvalidUsernameOrPassword,
     UsernameAndEmailConflict,
     UsernameConflict,
 )
+from fastapi import APIRouter, Depends, HTTPException, status
+from models import User
+from schemas import UserCreate, UserLogin, UserResponse
+from services.auth_core import AuthService
 
 AccessToken = NewType('AccessToken', str)
 
