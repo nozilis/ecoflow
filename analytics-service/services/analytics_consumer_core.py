@@ -217,7 +217,6 @@ class AnalyticsConsumerService:
         )
         db_monthly_stats_total = monthly_stats_total.scalar_one_or_none()
         db_user_budget_limit = user_budget_limit.scalar_one_or_none()
-        print(db_monthly_stats_total, db_user_budget_limit)
         if db_monthly_stats_total is None:
             logger.warning(f'User {user_id} transactions not found')
         if db_user_budget_limit is None:
