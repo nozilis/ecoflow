@@ -1,5 +1,5 @@
 from enums import VisibilityChoice
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class UserProfileResponse(BaseModel):
@@ -19,7 +19,7 @@ class UserProfileUpdate(BaseModel):
     username: str | None = None
     email: str | None = None
     avatar: str | None = None
-    budget_limit: int | None = None
+    budget_limit: int | None = Field(default=None, ge=0)
     social_links: dict | None = None
     visibility_choice: VisibilityChoice | None = None
     monthly_budget_exceeded_notification: bool | None = None

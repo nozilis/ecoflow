@@ -2,11 +2,11 @@ from datetime import datetime
 from typing import Self
 
 from enums import ExpenseCategory, IncomeCategory, TransactionType
-from pydantic import BaseModel, ConfigDict, model_validator
+from pydantic import BaseModel, ConfigDict, model_validator, Field
 
 
 class TransactionCreate(BaseModel):
-    amount: int
+    amount: int = Field(gt=0)
     transaction_type: TransactionType
     category: ExpenseCategory | IncomeCategory | None = None  # Union enum classes for typification
     description: str | None = None
@@ -40,7 +40,7 @@ class TransactionResponse(BaseModel):
 
 
 class TransactionUpdate(BaseModel):
-    amount: int | None = None
+    amount: int | None = Field(default=None, gt=0)
     transaction_type: TransactionType | None = None
     category: ExpenseCategory | IncomeCategory | None = None
     description: str | None = None
