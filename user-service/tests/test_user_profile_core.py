@@ -123,6 +123,11 @@ def fake_email_user_profile_update_request():
     return UserProfileUpdate(username='update_test_2', email='update_test_2')
 
 
+@pytest.fixture
+def fake_budget_limit_user_profile_update_request():
+    return UserProfileUpdate(budget_limit=None)
+
+
 async def test_get_user_profile(
     get_user_profile_service,
     mock_db,
@@ -210,6 +215,28 @@ async def test_update_user_profile(
                 weekly_summary_notification=False,
             ),
         ]
+    )
+    assert result
+
+
+@patch('services.user_profile_core.publish_user_events', new_callable=AsyncMock)
+async def test_budget_limit_update_user_profile(
+    mock_publish,
+    get_user_profile_service,
+    mock_db,
+    mock_redis,
+    mock_rabbitmq,
+    make_mock_result,
+    fake_owner_user_profile,
+    fake_budget_limit_user_profile_update_request,
+):
+    mock_db.execute = AsyncMock(return_value=make_mock_result(fake_owner_user_profile))
+    result = await get_user_profile_service.update_user_profile(
+        fake_budget_limit_user_profile_update_request
+    )
+    mock_redis.delete.assert_called_once_with('user_profile:1')
+    mock_publish.assert_called_once_with(
+        'budget_limit_updated', 1, mock_rabbitmq, budget_limit=None
     )
     assert result
 
