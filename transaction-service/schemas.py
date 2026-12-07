@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Self
 
 from enums import ExpenseCategory, IncomeCategory, TransactionType
-from pydantic import BaseModel, ConfigDict, model_validator, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class TransactionCreate(BaseModel):
